@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELOQUENT — Interior Architecture & Spatial Design</title>
+  <meta name="description" content="A luxury architectural residence unfolding in one continuous take. Discover contemporary living spaces, bespoke materiality, and timeless interior architecture by Eloquent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark" data-ambiance="day" data-mode="interactive">
+
+  <!-- Subtle Atmospheric Lighting & Film Grain -->
+  <div class="ambiance-overlay" id="ambianceOverlay" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- FIXED SYSTEMATIC HUD HEADER -->
+  <header class="hud-header" id="hudHeader">
+    <!-- LEFT: Brand Anchor -->
+    <div class="hud-left">
+      <a href="#" class="brand-logo" id="brandLogo" aria-label="Eloquent Interior Architecture">
+        <span class="brand-glyph">✦</span>
+        <span class="brand-name">ELOQUENT</span>
+      </a>
+    </div>
+
+    <!-- CENTER: Main Navigation Links -->
+    <nav class="hud-nav" aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><button type="button" class="nav-link-btn" id="btnNavProjects" data-action="open-projects">PROJECTS</button></li>
+        <li><button type="button" class="nav-link-btn" id="btnNavStudio" data-action="open-studio">STUDIO</button></li>
+        <li><button type="button" class="nav-link-btn" id="btnNavServices" data-action="open-services">SERVICES</button></li>
+        <li><button type="button" class="nav-link-btn" id="btnNavContact" data-action="open-contact">CONTACT</button></li>
+      </ul>
+    </nav>
+
+    <!-- RIGHT: Collection Label, Directory Grid Button & Commission CTA -->
+    <div class="hud-right">
+      <span class="hud-collection">RESIDENTIAL INTERIORS</span>
+      
+      <!-- Room Index & Floor Plan Drawer Opener -->
+      <button type="button" class="hud-grid-btn" id="btnOpenRoomIndex" title="Spatial Directory & Blueprint (Press 'I')" aria-label="Open Spatial Directory">
+        <span class="grid-dots" aria-hidden="true">
+          <span></span><span></span>
+          <span></span><span></span>
+        </span>
+      </button>
+
+      <!-- Commission Inquire Button -->
+      <button type="button" class="inquire-cta-btn" id="btnHeaderInquire">
+        <span>COMMISSION</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- FULLSCREEN DYNAMIC WALKTHROUGH STAGE (ZERO PAGE SCROLL / ZERO BLANK GAPS) -->
+  <main class="dynamic-walkthrough-stage" id="dynamicWalkthroughStage">
+    
+    <!-- SCENE VIEWPORTS (BACKGROUND LAYERS) -->
+    <div class="stage-viewports" id="stageViewports">
+      
+      <!-- Video Walkthrough Layer (Active in Video Mode) -->
+      <div class="video-walkthrough-layer" id="videoWalkthroughLayer">
+        <video id="walkthroughVideo" src="assets/videos/walkthrough.mp4" playsinline muted preload="auto"></video>
+        <div class="video-overlay-gradient"></div>
+      </div>
+
+      <!-- Room 00: Hero Entrance -->
+      <div class="room-viewport active" id="viewport-00" data-index="0">
+        <div class="viewport-bg" style="background-image: url('assets/images/hero_entrance.jpg');"></div>
+        <div class="viewport-overlay"></div>
+      </div>
+
+      <!-- Room 01: The Living Space -->
+      <div class="room-viewport" id="viewport-01" data-index="1">
+        <div class="viewport-bg" style="background-image: url('assets/images/room_living.jpg');"></div>
+        <div class="viewport-overlay"></div>
+        
+        <!-- Hotspots for Room 01 -->
+        <div class="hotspots-container">
+          <button class="hotspot-pin" style="top: 62%; left: 24%;" data-title="Wassily Lounge Chairs" data-desc="Chrome-plated tubular steel frame with hand-stitched saddle leather strapping." data-spec="1925 Marcel Breuer Reissue · Knoll">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Wassily Armchairs</span>
+          </button>
+          <button class="hotspot-pin" style="top: 70%; left: 54%;" data-title="Monolithic Travertine Table" data-desc="Single quarried block of honed Roman travertine with natural unfilled cavities." data-spec="Custom Commission · 1,800 × 900 mm">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Honed Travertine Table</span>
+          </button>
+          <button class="hotspot-pin" style="top: 48%; left: 88%;" data-title="Low-Profile Modular Sofa" data-desc="Italian deep-cushioned sectional clad in textured alpaca-bouclé weave." data-spec="Living Divani Extra Soft · Bespoke Size">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Alpaca Bouclé Sofa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Room 02: The Dining Room -->
+      <div class="room-viewport" id="viewport-02" data-index="2">
+        <div class="viewport-bg" style="background-image: url('assets/images/room_dining.jpg');"></div>
+        <div class="viewport-overlay"></div>
+
+        <!-- Hotspots for Room 02 -->
+        <div class="hotspots-container">
+          <button class="hotspot-pin" style="top: 64%; left: 52%;" data-title="White Oak Trestle Table" data-desc="Continuous rift-sawn French white oak with chamfered joinery, seats 10." data-spec="Custom Eloquent Joinery · 3,400 mm Length">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Solid Oak Dining Table</span>
+          </button>
+          <button class="hotspot-pin" style="top: 36%; left: 56%;" data-title="Linear Brass Luminaire" data-desc="Slender suspended architectural rod housing 2700K glare-free micro-diffusers." data-spec="Apparatus Studio · Custom 3.2m Drop">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Linear Brass Pendant</span>
+          </button>
+          <button class="hotspot-pin" style="top: 52%; left: 45%;" data-title="Raw Ceramic Vessels" data-desc="Hand-thrown wood-fired stoneware vessels by ceramic artist Keisuke Iwata." data-spec="One-of-a-kind gallery pieces">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Artisanal Stoneware</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Room 03: The Kitchen -->
+      <div class="room-viewport" id="viewport-03" data-index="3">
+        <div class="viewport-bg" style="background-image: url('assets/images/room_kitchen.jpg');"></div>
+        <div class="viewport-overlay"></div>
+
+        <!-- Hotspots for Room 03 -->
+        <div class="hotspots-container">
+          <button class="hotspot-pin" style="top: 62%; left: 78%;" data-title="Taj Mahal Quartzite Monolith" data-desc="Honed Brazilian quartzite island with seamless mitered waterfall gables." data-spec="4,200 × 1,200 mm Single Slab Island">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Quartzite Island</span>
+          </button>
+          <button class="hotspot-pin" style="top: 42%; left: 58%;" data-title="Cantilevered Concrete Stairs" data-desc="Floating cast-in-place concrete tread sequence without visible stringers." data-spec="Custom Structural Engineering">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Cantilevered Stair</span>
+          </button>
+          <button class="hotspot-pin" style="top: 68%; left: 69%;" data-title="Minimalist Bar Stools" data-desc="Sculpted steam-bent oak seats perched atop slender matte black steel frames." data-spec="Mater Design Space Stool">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Oak Barstools</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Room 04: Primary Suite -->
+      <div class="room-viewport" id="viewport-04" data-index="4">
+        <div class="viewport-bg" style="background-image: url('assets/images/room_suite.jpg');"></div>
+        <div class="viewport-overlay"></div>
+
+        <!-- Hotspots for Room 04 -->
+        <div class="hotspots-container">
+          <button class="hotspot-pin" style="top: 65%; left: 56%;" data-title="Hinoki Platform Bed" data-desc="Low-slung Japanese aromatic cypress bed platform with floating cantilevered nightstands." data-spec="Bespoke Studio Design · Natural Oil Finish">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Hinoki Platform Bed</span>
+          </button>
+          <button class="hotspot-pin" style="top: 52%; left: 56%;" data-title="Concealed Ambient Headboard" data-desc="Indirect wall grazing LED strip with circadian auto-dimming down to 1800K." data-spec="Lutron HomeWorks Integrated System">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Concealed Lighting</span>
+          </button>
+          <button class="hotspot-pin" style="top: 48%; left: 22%;" data-title="Courtyard Glass Portal" data-desc="Thermally broken 3.2m high sliding glass door framed in anodized bronze." data-spec="Sky-Frame Classic · Acoustic Rating 44dB">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Courtyard Sliders</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Room 05: The Garden Room -->
+      <div class="room-viewport" id="viewport-05" data-index="5">
+        <div class="viewport-bg" style="background-image: url('assets/images/room_garden.jpg');"></div>
+        <div class="viewport-overlay"></div>
+
+        <!-- Hotspots for Room 05 -->
+        <div class="hotspots-container">
+          <button class="hotspot-pin" style="top: 50%; left: 74%;" data-title="Zen Courtyard Bio-Pocket" data-desc="Curated microclimate with specimen Japanese maple, weeping mosses, and fractured basalt." data-spec="Landscape Architecture by Eloquent Studio">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Basalt Zen Garden</span>
+          </button>
+          <button class="hotspot-pin" style="top: 72%; left: 48%;" data-title="Washed Belgian Linen" data-desc="Heavyweight organic pre-washed flax linen in raw unbleached natural tint." data-spec="Libeco Organic Collection · Master Flax">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Belgian Linen</span>
+          </button>
+          <button class="hotspot-pin" style="top: 62%; left: 18%;" data-title="Microcement Screed Flooring" data-desc="Seamless hand-troweled mineral micro-topping with underfloor hydronic heating." data-spec="Ideal Work Microtopping · Matte Satin Sealer">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Microcement Floor</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Room 06: The Bath -->
+      <div class="room-viewport" id="viewport-06" data-index="6">
+        <div class="viewport-bg" style="background-image: url('assets/images/room_bath.jpg');"></div>
+        <div class="viewport-overlay"></div>
+
+        <!-- Hotspots for Room 06 -->
+        <div class="hotspots-container">
+          <button class="hotspot-pin" style="top: 56%; left: 32%;" data-title="Monolithic Limestone Vanity" data-desc="Hand-carved single slab French limestone with dual integrated slope-drain sinks." data-spec="2,800 × 600 mm Cantilevered Vanity">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Limestone Vanity</span>
+          </button>
+          <button class="hotspot-pin" style="top: 60%; left: 78%;" data-title="Freestanding Resin Soak Tub" data-desc="Smooth velvet-touch composite stone tub with ergonomic organic silhouette." data-spec="Agape Spoon XL Tub · 1,800 mm Length">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Freestanding Bath</span>
+          </button>
+          <button class="hotspot-pin" style="top: 45%; left: 24%;" data-title="Gunmetal Wall Fixtures" data-desc="Minimalist progressive wall-mounted mixer in physical vapor deposition (PVD) gunmetal." data-spec="CEA Design Regolo Series · Lead Free">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">PVD Gunmetal Mixer</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Room 07: The Grand View -->
+      <div class="room-viewport" id="viewport-07" data-index="7">
+        <div class="viewport-bg" style="background-image: url('assets/images/room_grandview.jpg');"></div>
+        <div class="viewport-overlay"></div>
+
+        <!-- Hotspots for Room 07 -->
+        <div class="hotspots-container">
+          <button class="hotspot-pin" style="top: 58%; left: 42%;" data-title="Curved Bouclé Sectional" data-desc="Custom-engineered organic curved couch with multi-density foam and feather wrap." data-spec="Custom Commission · 4,600 mm Arc Radius">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Curved Cloud Sofa</span>
+          </button>
+          <button class="hotspot-pin" style="top: 65%; left: 58%;" data-title="Sculptural Timber Cocktail Table" data-desc="Solid walnut slab carved with undulating subterranean profiles." data-spec="Bespoke Eloquent Studio Artwork">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">Sculpted Walnut Slab</span>
+          </button>
+          <button class="hotspot-pin" style="top: 44%; left: 74%;" data-title="Panoramic Horizon Glass" data-desc="180-degree curved glass facade framing Monterey coastal pine headlands and ocean." data-spec="Curved Structural Insulated Glazing">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-tooltip">180° Curved Glazing</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TYPOGRAPHY HUD OVERLAY (SYNCS WITH ACTIVE ROOM) -->
+    <div class="stage-text-overlay" id="stageTextOverlay">
+      
+      <!-- Story 00: Hero Entrance (Centered) -->
+      <article class="room-story active align-center hero-story" id="story-00" data-index="0">
+        <div class="hero-pre-title">
+          <span class="hero-line"></span>
+          <span class="hero-category">ELOQUENT — INTERIOR ARCHITECTURE</span>
+          <span class="hero-line"></span>
+        </div>
+        <h1 class="hero-master-title">ELOQUENT</h1>
+        <p class="hero-tagline">A RESIDENCE, UNFOLDING IN ONE CONTINUOUS TAKE.</p>
+        <div class="hero-action-cluster">
+          <button type="button" class="scroll-enter-indicator" id="scrollEnterBtn">
+            <span class="scroll-mouse-icon">
+              <span class="mouse-wheel"></span>
+            </span>
+            <span class="scroll-txt">SCROLL TO ENTER</span>
+          </button>
+          <div class="hero-meta-stats">
+            <div class="meta-item">
+              <span class="meta-val">8,450 SQ FT</span>
+              <span class="meta-lbl">RESIDENCE</span>
+            </div>
+            <div class="meta-sep">/</div>
+            <div class="meta-item">
+              <span class="meta-val">7 ZONES</span>
+              <span class="meta-lbl">SPATIAL CONTINUITY</span>
+            </div>
+            <div class="meta-sep">/</div>
+            <div class="meta-item">
+              <span class="meta-val">MONTEREY, CA</span>
+              <span class="meta-lbl">LOCATION</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Story 01: The Living Space (Left Aligned) -->
+      <article class="room-story align-left" id="story-01" data-index="1">
+        <div class="story-index-tag">01 / LIVING</div>
+        <h2 class="story-title">THE LIVING<br>SPACE</h2>
+        <p class="story-tagline">WHERE THE DAY GATHERS.</p>
+        <div class="story-material-summary">
+          <span class="chip">Cast Concrete</span>
+          <span class="chip">Travertine</span>
+          <span class="chip">Saddle Leather</span>
+        </div>
+      </article>
+
+      <!-- Story 02: The Dining Room (Right Aligned) -->
+      <article class="room-story align-right" id="story-02" data-index="2">
+        <div class="story-index-tag">02 / DINING</div>
+        <h2 class="story-title">THE DINING<br>ROOM</h2>
+        <p class="story-tagline">MADE FOR LONG TABLES, LINGERED CONVERSATIONS.</p>
+        <div class="story-material-summary">
+          <span class="chip">Solid White Oak</span>
+          <span class="chip">Burnished Brass</span>
+          <span class="chip">Raw Clay</span>
+        </div>
+      </article>
+
+      <!-- Story 03: The Kitchen (Left Aligned) -->
+      <article class="room-story align-left" id="story-03" data-index="3">
+        <div class="story-index-tag">03 / KITCHEN</div>
+        <h2 class="story-title">THE KITCHEN</h2>
+        <p class="story-tagline">HONEST MATERIALS, QUIET FUNCTION.</p>
+        <div class="story-material-summary">
+          <span class="chip">Honed Quartzite</span>
+          <span class="chip">Matte Steel</span>
+          <span class="chip">Floating Steps</span>
+        </div>
+      </article>
+
+      <!-- Story 04: Primary Suite (Right Aligned) -->
+      <article class="room-story align-right" id="story-04" data-index="4">
+        <div class="story-index-tag">04 / SUITE</div>
+        <h2 class="story-title">PRIMARY<br>SUITE</h2>
+        <p class="story-tagline">A ROOM THAT HOLDS THE LIGHT.</p>
+        <div class="story-material-summary">
+          <span class="chip">Hinoki Wood</span>
+          <span class="chip">Acoustic Wool</span>
+          <span class="chip">Diffused Ray</span>
+        </div>
+      </article>
+
+      <!-- Story 05: The Garden Room (Left Aligned) -->
+      <article class="room-story align-left" id="story-05" data-index="5">
+        <div class="story-index-tag">05 / GARDEN</div>
+        <h2 class="story-title">THE GARDEN<br>ROOM</h2>
+        <p class="story-tagline">WHERE THE INTERIOR MEETS THE GREEN.</p>
+        <div class="story-material-summary">
+          <span class="chip">Pocket Glass</span>
+          <span class="chip">Living Moss</span>
+          <span class="chip">Belgian Flax</span>
+        </div>
+      </article>
+
+      <!-- Story 06: The Bath (Right Aligned) -->
+      <article class="room-story align-right" id="story-06" data-index="6">
+        <div class="story-index-tag">06 / BATH</div>
+        <h2 class="story-title">THE BATH</h2>
+        <p class="story-tagline">STONE, WATER, STILLNESS.</p>
+        <div class="story-material-summary">
+          <span class="chip">Limestone Slab</span>
+          <span class="chip">Matte Resin</span>
+          <span class="chip">PVD Gunmetal</span>
+        </div>
+      </article>
+
+      <!-- Story 07: The Grand View (Center Aligned) -->
+      <article class="room-story align-center" id="story-07" data-index="7">
+        <div class="story-index-tag">07 / THE VIEW</div>
+        <h2 class="story-title">THE GRAND<br>VIEW</h2>
+        <p class="story-tagline">FULLY FURNISHED. SCROLL TO EXPLORE THE STUDIO ARCHIVE.</p>
+        <div class="story-material-summary">
+          <span class="chip">Curved Horizon</span>
+          <span class="chip">Sculpted Bouclé</span>
+          <span class="chip">Wild Pacific</span>
+        </div>
+        <div class="story-action-wrap" style="margin-top: 1.6rem; pointer-events: auto;">
+          <button type="button" class="explore-archive-btn" id="btnExploreArchive">
+            <span>EXPLORE STUDIO & PORTFOLIO ↓</span>
+          </button>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- BOTTOM CONTROL DECK -->
+    <footer class="stage-control-deck" id="stageControlDeck">
+      
+      <div class="deck-left">
+        <div class="room-progress-meta">
+          <span class="current-room-num" id="currentRoomNum">00</span>
+          <span class="room-sep">/</span>
+          <span class="total-rooms-num">07</span>
+          <span class="room-name-label" id="currentRoomName">ENTRANCE</span>
+        </div>
+      </div>
+
+      <div class="deck-center">
+        <!-- Room Scrubbing Timeline Track -->
+        <div class="scrub-timeline" id="scrubTimeline" role="slider" aria-label="Room Navigation Scrubber" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" tabindex="0">
+          <div class="scrub-track-bg"></div>
+          <div class="scrub-track-fill" id="scrubTrackFill"></div>
+          <div class="scrub-handle" id="scrubHandle"></div>
+        </div>
+
+        <!-- Quick Jump Room Pills -->
+        <div class="room-pills-list">
+          <button type="button" class="room-pill-btn" data-jump="0" title="Entrance">00</button>
+          <button type="button" class="room-pill-btn" data-jump="1" title="01 Living Space">01</button>
+          <button type="button" class="room-pill-btn" data-jump="2" title="02 Dining Room">02</button>
+          <button type="button" class="room-pill-btn" data-jump="3" title="03 Kitchen">03</button>
+          <button type="button" class="room-pill-btn" data-jump="4" title="04 Primary Suite">04</button>
+          <button type="button" class="room-pill-btn" data-jump="5" title="05 Garden Room">05</button>
+          <button type="button" class="room-pill-btn" data-jump="6" title="06 Bath">06</button>
+          <button type="button" class="room-pill-btn" data-jump="7" title="07 Grand View">07</button>
+        </div>
+      </div>
+
+      <div class="deck-right">
+        <!-- Hotspots Toggle -->
+        <button type="button" class="deck-btn active" id="btnToggleHotspots" title="Toggle Detail Hotspots (H)">
+          <span class="deck-btn-icon">◉</span>
+          <span class="deck-btn-text">HOTSPOTS</span>
+        </button>
+
+        <!-- Autoplay Glide Tour -->
+        <button type="button" class="deck-btn" id="btnToggleAutoplay" title="Autoplay Cinematic Tour (Space)">
+          <span class="deck-btn-icon" id="autoplayIcon">▶</span>
+          <span class="deck-btn-text" id="autoplayText">TOUR</span>
+        </button>
+
+        <!-- Floorplan Radar Pill -->
+        <button type="button" class="deck-radar-btn" id="btnDeckFloorplan" title="Open Floorplan (I)">
+          <span class="radar-pulse"></span>
+          <span class="radar-text">PLAN</span>
+        </button>
+      </div>
+
+    </footer>
+
+  </main>
+
+  <!-- EDITORIAL STUDIO & PROJECT SLIDE-UP SHEET -->
+  <div class="post-tour-container" id="postTourContainer" aria-label="Studio and Portfolio Archive">
+    
+    <!-- Top Sheet Dismiss Bar -->
+    <div class="sheet-top-bar" id="sheetTopBar">
+      <button type="button" class="sheet-return-btn" id="btnReturnToWalkthrough">
+        <span class="return-arrow">↑</span>
+        <span>RETURN TO 3D WALKTHROUGH</span>
+      </button>
+    </div>
+
+    <!-- SECTION: THE STUDIO PHILOSOPHY -->
+    <section class="editorial-section studio-editorial" id="studioSection">
+      <div class="container">
+        <div class="section-kicker">
+          <span class="kicker-badge">PHILOSOPHY</span>
+          <span class="kicker-title">THE ELOQUENT ETHOS</span>
+        </div>
+
+        <div class="editorial-grid">
+          <div class="editorial-col-intro">
+            <h2 class="editorial-lead">
+              Architecture conceived as a single uninterrupted breath — pure spatial choreography where interiority and geography dissolve into harmony.
+            </h2>
+            <p class="editorial-body">
+              Founded in 2018, Eloquent approaches architecture not as an assembly of segregated rooms, but as a cinematic continuum. We choreograph every vantage point, shadow gradient, and tactile surface so that dwelling within the home feels calm, profound, and instinctively effortless.
+            </p>
+            <div class="studio-signatures">
+              <div class="sig-block">
+                <span class="sig-title">ELENA VANDERBILT</span>
+                <span class="sig-role">Lead Architectural Designer</span>
+              </div>
+              <div class="sig-block">
+                <span class="sig-title">MARCUS CHEN</span>
+                <span class="sig-role">Director of Spatial Materiality</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-col-media">
+            <div class="studio-card-img-wrap">
+              <img src="assets/images/studio_team.jpg" alt="Eloquent Architecture Studio Workspace" class="studio-img" loading="lazy">
+              <div class="img-caption">Eloquent Studio Atelier · San Francisco & Zurich</div>
+            </div>
+            <div class="studio-metrics-box">
+              <div class="metric-cell">
+                <span class="metric-num">34</span>
+                <span class="metric-label">Private Residences Completed</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-num">18</span>
+                <span class="metric-label">International Design Awards</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-num">100%</span>
+                <span class="metric-label">Bespoke Millwork & Joinery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: THE MATERIALITY ARCHIVE -->
+    <section class="editorial-section materiality-section" id="materialitySection">
+      <div class="container">
+        <div class="section-kicker">
+          <span class="kicker-badge">CURATION</span>
+          <span class="kicker-title">THE MATERIAL PALETTE</span>
+        </div>
+        <div class="section-headline-group">
+          <h2 class="section-main-heading">Honest, tactile elements chosen to mature with grace over lifetimes.</h2>
+          <p class="section-subtext">Click any swatch to explore origin, acoustic properties, and finishing methods.</p>
+        </div>
+
+        <div class="material-grid">
+          <div class="material-card" data-material="concrete">
+            <div class="material-swatch swatch-concrete"></div>
+            <div class="material-info">
+              <span class="mat-tag">STRUCTURE</span>
+              <h3 class="mat-name">Board-Formed Concrete</h3>
+              <p class="mat-desc">Smooth Douglas fir timber cast finish providing thermal mass, acoustic dampening, and sculptural gravitas.</p>
+              <div class="mat-specs">
+                <span>Compressive: 45 MPa</span>
+                <span>Finish: Matte Silicate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="material-card" data-material="oak">
+            <div class="material-swatch swatch-oak"></div>
+            <div class="material-info">
+              <span class="mat-tag">JOINERY</span>
+              <h3 class="mat-name">French White Oak</h3>
+              <p class="mat-desc">Quarter-sawn sustainable timber finished with breathable natural plant waxes to honor the living grain.</p>
+              <div class="mat-specs">
+                <span>Origin: Burgundy, France</span>
+                <span>Zero VOC Bio-Shield</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="material-card" data-material="travertine">
+            <div class="material-swatch swatch-travertine"></div>
+            <div class="material-info">
+              <span class="mat-tag">GEOLOGY</span>
+              <h3 class="mat-name">Honed Roman Travertine</h3>
+              <p class="mat-desc">Quarried in Tivoli, cross-cut to expose prehistoric sediment ripples, honed to a velvety eggshell touch.</p>
+              <div class="mat-specs">
+                <span>Honed & Unfilled</span>
+                <span>Custom Water-Cut Slabs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="material-card" data-material="brass">
+            <div class="material-swatch swatch-brass"></div>
+            <div class="material-info">
+              <span class="mat-tag">METALLURGY</span>
+              <h3 class="mat-name">Patinated Architectural Brass</h3>
+              <p class="mat-desc">Unlacquered naval brass hand-oxidized to a warm smoky umber, continually recording the touch of inhabitants.</p>
+              <div class="mat-specs">
+                <span>Hand Rubbed Pumice</span>
+                <span>Living Patina</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SELECTED WORKS PORTFOLIO -->
+    <section class="editorial-section portfolio-section" id="portfolioSection">
+      <div class="container">
+        <div class="section-kicker">
+          <span class="kicker-badge">PORTFOLIO</span>
+          <span class="kicker-title">SELECTED ARCHITECTURAL COMMISSIONS</span>
+        </div>
+
+        <div class="portfolio-filter-bar">
+          <button type="button" class="filter-btn active" data-filter="all">ALL PROJECTS (12)</button>
+          <button type="button" class="filter-btn" data-filter="residential">COASTAL RESIDENCES</button>
+          <button type="button" class="filter-btn" data-filter="alpine">ALPINE RETREATS</button>
+          <button type="button" class="filter-btn" data-filter="urban">URBAN PENTHOUSES</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          
+          <article class="project-card" data-category="residential">
+            <div class="project-thumb-wrap">
+              <img src="assets/images/project_1.jpg" alt="Villa Serena Kyoto" class="project-img" loading="lazy">
+              <span class="project-tag">2026 · MONTEREY</span>
+            </div>
+            <div class="project-meta">
+              <h3 class="project-title">Villa Serena</h3>
+              <p class="project-location">Monterey Peninsula, California</p>
+              <p class="project-spec">8,450 sq ft · 5 Suites · Brutalist Concrete & Sea Glass</p>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="alpine">
+            <div class="project-thumb-wrap">
+              <img src="assets/images/project_2.jpg" alt="The Engadin Sanctum" class="project-img" loading="lazy">
+              <span class="project-tag">2025 · SWISS ALPS</span>
+            </div>
+            <div class="project-meta">
+              <h3 class="project-title">The Engadin Sanctum</h3>
+              <p class="project-location">St. Moritz, Switzerland</p>
+              <p class="project-spec">6,200 sq ft · Larch Wood, Granite & Glacial Vistas</p>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="urban">
+            <div class="project-thumb-wrap">
+              <img src="assets/images/project_3.jpg" alt="Penthouse 54 TriBeCa" class="project-img" loading="lazy">
+              <span class="project-tag">2024 · NEW YORK</span>
+            </div>
+            <div class="project-meta">
+              <h3 class="project-title">Penthouse 54 TriBeCa</h3>
+              <p class="project-location">Franklin Street, Manhattan</p>
+              <p class="project-spec">4,800 sq ft · 360° Skyline Glass & Smoked Oak</p>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="residential">
+            <div class="project-thumb-wrap">
+              <img src="assets/images/project_4.jpg" alt="Casa Brutale Desert" class="project-img" loading="lazy">
+              <span class="project-tag">2024 · JOSHUA TREE</span>
+            </div>
+            <div class="project-meta">
+              <h3 class="project-title">Casa Brutale</h3>
+              <p class="project-location">Mojave Desert, California</p>
+              <p class="project-spec">5,100 sq ft · Rammed Earth, Basalt & Infinity Lap Pool</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SERVICES -->
+    <section class="editorial-section services-editorial" id="servicesSection">
+      <div class="container">
+        <div class="section-kicker">
+          <span class="kicker-badge">SERVICES</span>
+          <span class="kicker-title">DISCIPLINES & CRAFTSMANSHIP</span>
+        </div>
+        <div class="services-cards-grid">
+          <div class="service-card">
+            <span class="svc-num">01</span>
+            <h3>Comprehensive Architecture</h3>
+            <p>End-to-end spatial design, structural coordination, zoning entitlements, and site-specific environmental integration.</p>
+          </div>
+          <div class="service-card">
+            <span class="svc-num">02</span>
+            <h3>Interior Architecture & Styling</h3>
+            <p>Full-scale interior detailing, bespoke kitchen and bathroom design, acoustic engineering, and tailored art curation.</p>
+          </div>
+          <div class="service-card">
+            <span class="svc-num">03</span>
+            <h3>Bespoke Joinery & Millwork</h3>
+            <p>Custom furniture, integrated architectural cabinetry, stone selection, and artisanal metalwork produced in our European workshops.</p>
+          </div>
+          <div class="service-card">
+            <span class="svc-num">04</span>
+            <h3>Turnkey Commission Stewardship</h3>
+            <p>White-glove project delivery from groundbreaking to fully furnished handover, complete with climate testing and bespoke linen service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: COMMISSION & INQUIRY FORM -->
+    <section class="editorial-section commission-section" id="contactSection">
+      <div class="container">
+        <div class="commission-box">
+          <div class="commission-intro">
+            <span class="kicker-badge">INQUIRIES</span>
+            <h2 class="commission-title">Commission a Residence of Singular Eloquence.</h2>
+            <p class="commission-desc">
+              We accept a limited number of residential commissions annually to ensure uncompromising attention to spatial detail, bespoke millwork, and project stewardship.
+            </p>
+            <div class="commission-contact-details">
+              <div class="contact-line">
+                <span class="contact-lbl">STUDIO ATELIER</span>
+                <span class="contact-val">450 Pacific Avenue, San Francisco, CA 94133</span>
+              </div>
+              <div class="contact-line">
+                <span class="contact-lbl">DIRECT ENQUIRIES</span>
+                <a href="mailto:inquiries@eloquent-studio.com" class="contact-val">inquiries@eloquent-studio.com</a>
+              </div>
+              <div class="contact-line">
+                <span class="contact-lbl">TELEPHONE</span>
+                <span class="contact-val">+1 (415) 890-4220</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="commission-form" id="commissionForm">
+            <h3 class="form-title">PROJECT BRIEF</h3>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Full Name</label>
+                <input type="text" id="clientName" name="name" placeholder="Lord / Lady / Dr. / First Last" required>
+              </div>
+              <div class="form-group">
+                <label for="clientEmail">Email Address</label>
+                <input type="email" id="clientEmail" name="email" placeholder="client@domain.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="projectLocation">Project Site / City</label>
+                <input type="text" id="projectLocation" name="location" placeholder="e.g. Carmel-by-the-Sea, London, Aspen" required>
+              </div>
+              <div class="form-group">
+                <label for="projectTypology">Commission Typology</label>
+                <select id="projectTypology" name="typology">
+                  <option value="ground-up">Ground-Up Architectural Residence</option>
+                  <option value="complete-interior">Complete Interior Transformation</option>
+                  <option value="historic-restoration">Historic Estate Restoration</option>
+                  <option value="hospitality-retreat">Private Boutique Retreat</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="projectVision">Spatial Vision & Notes</label>
+              <textarea id="projectVision" name="vision" rows="4" placeholder="Describe the atmosphere, square footage, and key spatial desires for your project..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-inquiry-btn" id="btnSubmitInquiry">
+              <span>SUBMIT PRIVATE BRIEF</span>
+              <span class="arrow-glyph">→</span>
+            </button>
+
+            <div class="form-feedback" id="formFeedback" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="editorial-footer">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <span class="f-logo">ELOQUENT</span>
+          <p class="f-copy">Spatial Continuity · Timeless Materiality · Architectural Integrity</p>
+        </div>
+        <div class="footer-links">
+          <div class="f-col">
+            <h4>INDEX</h4>
+            <button type="button" class="footer-jump-btn" data-jump-room="0">00 Entrance</button>
+            <button type="button" class="footer-jump-btn" data-jump-room="1">01 Living Space</button>
+            <button type="button" class="footer-jump-btn" data-jump-room="2">02 Dining Room</button>
+            <button type="button" class="footer-jump-btn" data-jump-room="3">03 The Kitchen</button>
+            <button type="button" class="footer-jump-btn" data-jump-room="4">04 Primary Suite</button>
+            <button type="button" class="footer-jump-btn" data-jump-room="5">05 Garden Room</button>
+            <button type="button" class="footer-jump-btn" data-jump-room="6">06 The Bath</button>
+            <button type="button" class="footer-jump-btn" data-jump-room="7">07 The Grand View</button>
+          </div>
+          <div class="f-col">
+            <h4>STUDIO</h4>
+            <a href="#studioSection">Philosophy</a>
+            <a href="#materialitySection">Materiality</a>
+            <a href="#portfolioSection">Commissions</a>
+            <a href="#contactSection">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-sub-bar">
+        <div class="container sub-bar-inner">
+          <span>© 2026 ELOQUENT ARCHITECTURAL STUDIO. ALL RIGHTS RESERVED.</span>
+          <span>DESIGNED WITH ELEGANCE & CRAFTSMANSHIP</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MODAL: ROOM DIRECTORY & ARCHITECTURAL FLOORPLAN -->
+  <dialog class="eloquent-dialog" id="modalRoomIndex" aria-label="Spatial Directory and Floorplan">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div class="dialog-header-meta">
+          <span class="dialog-badge">FLOORPLAN & DIRECTORY</span>
+          <h2 class="dialog-title">Residence Matrix</h2>
+        </div>
+        <button type="button" class="dialog-close-btn" data-close="modalRoomIndex" aria-label="Close Directory">✕</button>
+      </div>
+
+      <div class="dialog-body matrix-body">
+        <!-- Interactive 2D Blueprint Schematic -->
+        <div class="blueprint-container">
+          <div class="blueprint-header">
+            <span>SCHEMATIC LEVEL 01 · 8,450 SQ FT</span>
+            <span class="blueprint-legend">● ACTIVE RADAR</span>
+          </div>
+          <svg class="blueprint-svg" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="40" width="720" height="400" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="3" stroke-dasharray="10, 4" />
+            <rect x="50" y="50" width="700" height="380" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+            
+            <!-- 01 Living -->
+            <g class="bp-room" data-room="1">
+              <rect x="50" y="50" width="300" height="200" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+              <text x="70" y="90" fill="#fff" font-size="12" font-family="Syne" letter-spacing="1">01 LIVING SPACE</text>
+              <text x="70" y="110" fill="rgba(255,255,255,0.5)" font-size="10">1,650 SQ FT</text>
+              <circle cx="200" cy="150" r="8" class="bp-marker" id="bpMarker1" />
+            </g>
+
+            <!-- 02 Dining -->
+            <g class="bp-room" data-room="2">
+              <rect x="350" y="50" width="220" height="200" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+              <text x="370" y="90" fill="#fff" font-size="12" font-family="Syne" letter-spacing="1">02 DINING ROOM</text>
+              <text x="370" y="110" fill="rgba(255,255,255,0.5)" font-size="10">920 SQ FT</text>
+              <circle cx="460" cy="150" r="8" class="bp-marker" id="bpMarker2" />
+            </g>
+
+            <!-- 03 Kitchen -->
+            <g class="bp-room" data-room="3">
+              <rect x="570" y="50" width="180" height="200" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+              <text x="590" y="90" fill="#fff" font-size="12" font-family="Syne" letter-spacing="1">03 KITCHEN</text>
+              <text x="590" y="110" fill="rgba(255,255,255,0.5)" font-size="10">840 SQ FT</text>
+              <circle cx="660" cy="150" r="8" class="bp-marker" id="bpMarker3" />
+            </g>
+
+            <!-- 04 Suite -->
+            <g class="bp-room" data-room="4">
+              <rect x="50" y="250" width="240" height="180" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+              <text x="70" y="290" fill="#fff" font-size="12" font-family="Syne" letter-spacing="1">04 PRIMARY SUITE</text>
+              <text x="70" y="310" fill="rgba(255,255,255,0.5)" font-size="10">1,280 SQ FT</text>
+              <circle cx="170" cy="340" r="8" class="bp-marker" id="bpMarker4" />
+            </g>
+
+            <!-- 05 Garden -->
+            <g class="bp-room" data-room="5">
+              <rect x="290" y="250" width="180" height="180" fill="rgba(46,125,50,0.08)" stroke="rgba(76,175,80,0.3)" stroke-width="1.5" />
+              <text x="310" y="290" fill="#81c784" font-size="12" font-family="Syne" letter-spacing="1">05 GARDEN ROOM</text>
+              <text x="310" y="310" fill="rgba(255,255,255,0.5)" font-size="10">COURTYARD · 960 SQ FT</text>
+              <circle cx="380" cy="340" r="8" class="bp-marker" id="bpMarker5" />
+            </g>
+
+            <!-- 06 Bath -->
+            <g class="bp-room" data-room="6">
+              <rect x="470" y="250" width="140" height="180" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+              <text x="490" y="290" fill="#fff" font-size="12" font-family="Syne" letter-spacing="1">06 THE BATH</text>
+              <text x="490" y="310" fill="rgba(255,255,255,0.5)" font-size="10">620 SQ FT</text>
+              <circle cx="540" cy="340" r="8" class="bp-marker" id="bpMarker6" />
+            </g>
+
+            <!-- 07 Grand View -->
+            <g class="bp-room" data-room="7">
+              <rect x="610" y="250" width="140" height="180" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+              <text x="630" y="290" fill="#fff" font-size="12" font-family="Syne" letter-spacing="1">07 GRAND VIEW</text>
+              <text x="630" y="310" fill="rgba(255,255,255,0.5)" font-size="10">2,180 SQ FT</text>
+              <circle cx="680" cy="340" r="8" class="bp-marker" id="bpMarker7" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Room Cards Matrix -->
+        <div class="matrix-cards-grid">
+          <div class="matrix-card" data-jump-room="0">
+            <span class="m-card-num">00</span>
+            <div class="m-card-thumb" style="background-image: url('assets/images/hero_entrance.jpg');"></div>
+            <div class="m-card-details">
+              <h4>Entrance Corridor</h4>
+              <p>A continuous tale begins.</p>
+            </div>
+            <button class="m-teleport-btn">TELEPORT →</button>
+          </div>
+
+          <div class="matrix-card" data-jump-room="1">
+            <span class="m-card-num">01</span>
+            <div class="m-card-thumb" style="background-image: url('assets/images/room_living.jpg');"></div>
+            <div class="m-card-details">
+              <h4>The Living Space</h4>
+              <p>Where the day gathers.</p>
+            </div>
+            <button class="m-teleport-btn">TELEPORT →</button>
+          </div>
+
+          <div class="matrix-card" data-jump-room="2">
+            <span class="m-card-num">02</span>
+            <div class="m-card-thumb" style="background-image: url('assets/images/room_dining.jpg');"></div>
+            <div class="m-card-details">
+              <h4>The Dining Room</h4>
+              <p>Made for long tables, lingered conversations.</p>
+            </div>
+            <button class="m-teleport-btn">TELEPORT →</button>
+          </div>
+
+          <div class="matrix-card" data-jump-room="3">
+            <span class="m-card-num">03</span>
+            <div class="m-card-thumb" style="background-image: url('assets/images/room_kitchen.jpg');"></div>
+            <div class="m-card-details">
+              <h4>The Kitchen</h4>
+              <p>Honest materials, quiet function.</p>
+            </div>
+            <button class="m-teleport-btn">TELEPORT →</button>
+          </div>
+
+          <div class="matrix-card" data-jump-room="4">
+            <span class="m-card-num">04</span>
+            <div class="m-card-thumb" style="background-image: url('assets/images/room_suite.jpg');"></div>
+            <div class="m-card-details">
+              <h4>Primary Suite</h4>
+              <p>A room that holds the light.</p>
+            </div>
+            <button class="m-teleport-btn">TELEPORT →</button>
+          </div>
+
+          <div class="matrix-card" data-jump-room="5">
+            <span class="m-card-num">05</span>
+            <div class="m-card-thumb" style="background-image: url('assets/images/room_garden.jpg');"></div>
+            <div class="m-card-details">
+              <h4>The Garden Room</h4>
+              <p>Where the interior meets the green.</p>
+            </div>
+            <button class="m-teleport-btn">TELEPORT →</button>
+          </div>
+
+          <div class="matrix-card" data-jump-room="6">
+            <span class="m-card-num">06</span>
+            <div class="m-card-thumb" style="background-image: url('assets/images/room_bath.jpg');"></div>
+            <div class="m-card-details">
+              <h4>The Bath</h4>
+              <p>Stone, water, stillness.</p>
+            </div>
+            <button class="m-teleport-btn">TELEPORT →</button>
+          </div>
+
+          <div class="matrix-card" data-jump-room="7">
+            <span class="m-card-num">07</span>
+            <div class="m-card-thumb" style="background-image: url('assets/images/room_grandview.jpg');"></div>
+            <div class="m-card-details">
+              <h4>The Grand View</h4>
+              <p>Fully furnished. Ocean horizon.</p>
+            </div>
+            <button class="m-teleport-btn">TELEPORT →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

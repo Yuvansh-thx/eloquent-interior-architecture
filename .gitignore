@@ -1,0 +1,15 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node / Scratch
+node_modules/
+package-lock.json
+/tmp/
+
+# Logs
+*.log
