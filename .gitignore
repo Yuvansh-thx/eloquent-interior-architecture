@@ -10,6 +10,9 @@ Thumbs.db
 node_modules/
 package-lock.json
 /tmp/
+.vercel
 
 # Logs
 *.log
+
+.env*

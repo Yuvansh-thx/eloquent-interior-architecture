@@ -68,3 +68,4 @@ def encode():
 
 if __name__ == '__main__':
     encode()
+
